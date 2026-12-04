@@ -1,0 +1,30 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agendamento-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/agendamento_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: 5672
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:chave-de-desenvolvimento-com-mais-de-32-caracteres}
+    expiracao: 1h
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,33 @@
+type Query {
+    "Médico e enfermeiro: histórico de qualquer paciente."
+    consultasDoPaciente(pacienteId: ID!, filtro: FiltroConsulta = TODAS): [Consulta!]!
+
+    "Paciente: apenas as próprias consultas (o id vem do token)."
+    minhasConsultas(filtro: FiltroConsulta = TODAS): [Consulta!]!
+
+    "Uma consulta pelo id. Paciente só acessa as dele."
+    consulta(id: ID!): Consulta
+}
+
+enum FiltroConsulta {
+    TODAS
+    FUTURAS
+    PASSADAS
+}
+
+enum StatusConsulta {
+    AGENDADA
+    REALIZADA
+    CANCELADA
+}
+
+type Consulta {
+    id: ID!
+    pacienteId: ID!
+    pacienteNome: String!
+    medicoNome: String!
+    dataHora: String!
+    motivo: String
+    observacoes: String
+    status: StatusConsulta!
+}
