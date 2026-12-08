@@ -1,4 +1,4 @@
-package com.czo.notificacao.infrastructure.config;
+package com.czo.notificacao.config;
 
 import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;

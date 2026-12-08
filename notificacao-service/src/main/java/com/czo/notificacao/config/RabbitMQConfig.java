@@ -1,4 +1,4 @@
-package com.czo.notificacao.infrastructure.config;
+package com.czo.notificacao.config;
 
 import static com.czo.events.MensageriaConstantes.DLX;
 import static com.czo.events.MensageriaConstantes.EXCHANGE;

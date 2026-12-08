@@ -1,4 +1,4 @@
-package com.czo.historico.infrastructure.config;
+package com.czo.historico.config;
 
 import static com.czo.events.MensageriaConstantes.DLX;
 import static com.czo.events.MensageriaConstantes.EXCHANGE;
@@ -18,10 +18,6 @@ import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Fila própria do serviço de histórico, ligada ao exchange de consultas,
- * com dead letter queue para mensagens que falharem após as tentativas de retry.
- */
 @Configuration
 public class RabbitMQConfig {
 

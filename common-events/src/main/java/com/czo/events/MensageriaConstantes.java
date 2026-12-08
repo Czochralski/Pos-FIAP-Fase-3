@@ -1,8 +1,5 @@
 package com.czo.events;
 
-/**
- * Nomes da topologia do RabbitMQ, compartilhados pelo produtor e pelos consumidores.
- */
 public final class MensageriaConstantes {
 
     public static final String EXCHANGE = "consultas.exchange";

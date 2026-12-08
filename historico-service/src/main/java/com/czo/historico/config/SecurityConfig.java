@@ -1,4 +1,4 @@
-package com.czo.historico.infrastructure.config;
+package com.czo.historico.config;
 
 import java.nio.charset.StandardCharsets;
 import javax.crypto.spec.SecretKeySpec;
@@ -15,10 +15,6 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.SecurityFilterChain;
 
-/**
- * O histórico não tem login: só valida o JWT emitido pelo agendamento.
- * As regras por perfil ficam nos resolvers GraphQL, com @PreAuthorize.
- */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -44,7 +40,6 @@ public class SecurityConfig {
                 .build();
     }
 
-    /** Lê a claim "roles" do token (ex.: ["PACIENTE"]) e vira ROLE_PACIENTE. */
     @Bean
     JwtAuthenticationConverter jwtAuthenticationConverter() {
         var roles = new JwtGrantedAuthoritiesConverter();

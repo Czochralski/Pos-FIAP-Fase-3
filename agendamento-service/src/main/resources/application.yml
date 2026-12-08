@@ -12,16 +12,6 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-  rabbitmq:
-    host: ${RABBITMQ_HOST:localhost}
-    port: 5672
-    username: ${RABBITMQ_USER:guest}
-    password: ${RABBITMQ_PASSWORD:guest}
-
-security:
-  jwt:
-    secret: ${JWT_SECRET:chave-de-desenvolvimento-com-mais-de-32-caracteres}
-    expiracao: 1h
 
 management:
   endpoints:
