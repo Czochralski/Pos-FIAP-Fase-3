@@ -69,6 +69,10 @@ public class Consulta {
         return paciente.id().equals(pacienteId);
     }
 
+    public boolean podeSerVisualizadaPor(Long usuarioId, Perfil perfil) {
+        return perfil != Perfil.PACIENTE || pertenceAoPaciente(usuarioId);
+    }
+
     private void exigirAgendada(String acao) {
         if (status != StatusConsulta.AGENDADA) {
             throw new RegraDeNegocioException(

@@ -4,7 +4,10 @@ import com.czo.agendamento.application.port.in.BuscarConsultaUseCase;
 import com.czo.agendamento.application.port.in.CancelarConsultaUseCase;
 import com.czo.agendamento.application.port.in.CriarConsultaUseCase;
 import com.czo.agendamento.application.port.in.EditarConsultaUseCase;
+import com.czo.agendamento.application.port.in.Solicitante;
+import com.czo.agendamento.adapter.in.security.JwtTokenService;
 import com.czo.agendamento.domain.model.Consulta;
+import com.czo.agendamento.domain.model.Perfil;
 import com.czo.agendamento.adapter.in.web.dto.ConsultaResponseDTO;
 import com.czo.agendamento.adapter.in.web.dto.CriarConsultaRequestDTO;
 import com.czo.agendamento.adapter.in.web.dto.EditarConsultaRequestDTO;
@@ -12,6 +15,9 @@ import jakarta.validation.Valid;
 import java.net.URI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,6 +39,7 @@ public class ConsultaController {
     private final BuscarConsultaUseCase buscarConsulta;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('MEDICO', 'ENFERMEIRO')")
     public ResponseEntity<ConsultaResponseDTO> criar(@RequestBody @Valid CriarConsultaRequestDTO request,
                                                   UriComponentsBuilder uriBuilder) {
         Consulta consulta = criarConsulta.executar(request.toCommand());
@@ -41,17 +48,26 @@ public class ConsultaController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('MEDICO')")
     public ConsultaResponseDTO editar(@PathVariable Long id, @RequestBody @Valid EditarConsultaRequestDTO request) {
         return ConsultaResponseDTO.de(editarConsulta.executar(id, request.toCommand()));
     }
 
     @PatchMapping("/{id}/cancelamento")
+    @PreAuthorize("hasAnyRole('MEDICO')")
     public ConsultaResponseDTO cancelar(@PathVariable Long id) {
         return ConsultaResponseDTO.de(cancelarConsulta.executar(id));
     }
 
     @GetMapping("/{id}")
-    public ConsultaResponseDTO buscar(@PathVariable Long id) {
-        return ConsultaResponseDTO.de(buscarConsulta.executar(id));
+    @PreAuthorize("hasAnyRole('MEDICO', 'ENFERMEIRO', 'PACIENTE')")
+    public ConsultaResponseDTO buscar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        return ConsultaResponseDTO.de(buscarConsulta.executar(id, solicitante(jwt)));
+    }
+
+    private Solicitante solicitante(Jwt jwt) {
+        Number usuarioId = jwt.getClaim(JwtTokenService.CLAIM_USUARIO_ID);
+        Perfil perfil = Perfil.valueOf(jwt.getClaimAsStringList(JwtTokenService.CLAIM_ROLES).getFirst());
+        return new Solicitante(usuarioId.longValue(), perfil);
     }
 }
