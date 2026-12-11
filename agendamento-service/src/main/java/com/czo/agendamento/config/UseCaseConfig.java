@@ -4,6 +4,7 @@ import com.czo.agendamento.application.port.in.BuscarConsultaUseCase;
 import com.czo.agendamento.application.port.in.CancelarConsultaUseCase;
 import com.czo.agendamento.application.port.in.CriarConsultaUseCase;
 import com.czo.agendamento.application.port.in.EditarConsultaUseCase;
+import com.czo.agendamento.application.port.out.ConsultaEventPublisherPort;
 import com.czo.agendamento.application.port.out.ConsultaRepositoryPort;
 import com.czo.agendamento.application.port.out.UsuarioRepositoryPort;
 import com.czo.agendamento.application.service.BuscarConsultaService;
@@ -24,18 +25,19 @@ public class UseCaseConfig {
     }
 
     @Bean
-    CriarConsultaUseCase criarConsultaUseCase(ConsultaRepositoryPort consultas, UsuarioRepositoryPort usuarios, Clock clock) {
-        return new CriarConsultaService(consultas, usuarios, clock);
+    CriarConsultaUseCase criarConsultaUseCase(ConsultaRepositoryPort consultas, UsuarioRepositoryPort usuarios,
+                                              ConsultaEventPublisherPort eventos, Clock clock) {
+        return new CriarConsultaService(consultas, usuarios, eventos, clock);
     }
 
     @Bean
-    EditarConsultaUseCase editarConsultaUseCase(ConsultaRepositoryPort consultas, Clock clock) {
-        return new EditarConsultaService(consultas, clock);
+    EditarConsultaUseCase editarConsultaUseCase(ConsultaRepositoryPort consultas, ConsultaEventPublisherPort eventos, Clock clock) {
+        return new EditarConsultaService(consultas, eventos, clock);
     }
 
     @Bean
-    CancelarConsultaUseCase cancelarConsultaUseCase(ConsultaRepositoryPort consultas, Clock clock) {
-        return new CancelarConsultaService(consultas, clock);
+    CancelarConsultaUseCase cancelarConsultaUseCase(ConsultaRepositoryPort consultas, ConsultaEventPublisherPort eventos, Clock clock) {
+        return new CancelarConsultaService(consultas, eventos, clock);
     }
 
     @Bean
