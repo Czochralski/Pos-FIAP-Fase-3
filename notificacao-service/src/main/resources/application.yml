@@ -14,7 +14,7 @@ spring:
       ddl-auto: validate
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
-    port: 5672
+    port: ${RABBITMQ_PORT:5672}
     username: ${RABBITMQ_USER:guest}
     password: ${RABBITMQ_PASSWORD:guest}
     listener:
@@ -22,16 +22,22 @@ spring:
         default-requeue-rejected: false
         retry:
           enabled: true
-          max-attempts: 3
+          max-retries: 2
           initial-interval: 1s
           multiplier: 2
   mail:
     host: ${MAIL_HOST:localhost}
     port: ${MAIL_PORT:1025}
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
 
 notificacao:
   remetente: nao-responda@hospital.local
   antecedencia: ${LEMBRETE_ANTECEDENCIA:24h}
+  intervalo: ${LEMBRETE_INTERVALO:1m}
 
 management:
   endpoints:

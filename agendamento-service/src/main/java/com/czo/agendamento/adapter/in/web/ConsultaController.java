@@ -48,7 +48,7 @@ public class ConsultaController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('MEDICO')")
+    @PreAuthorize("hasAnyRole('MEDICO', 'ENFERMEIRO')")
     public ConsultaResponseDTO editar(@PathVariable Long id, @RequestBody @Valid EditarConsultaRequestDTO request) {
         return ConsultaResponseDTO.de(editarConsulta.executar(id, request.toCommand()));
     }
