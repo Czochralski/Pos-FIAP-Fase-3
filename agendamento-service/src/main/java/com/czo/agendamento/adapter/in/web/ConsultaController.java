@@ -18,6 +18,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -38,6 +39,7 @@ public class ConsultaController {
     private final CancelarConsultaUseCase cancelarConsulta;
     private final BuscarConsultaUseCase buscarConsulta;
 
+    @Transactional
     @PostMapping
     @PreAuthorize("hasAnyRole('MEDICO', 'ENFERMEIRO')")
     public ResponseEntity<ConsultaResponseDTO> criar(@RequestBody @Valid CriarConsultaRequestDTO request,
@@ -47,12 +49,14 @@ public class ConsultaController {
         return ResponseEntity.created(location).body(ConsultaResponseDTO.de(consulta));
     }
 
+    @Transactional
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('MEDICO', 'ENFERMEIRO')")
     public ConsultaResponseDTO editar(@PathVariable Long id, @RequestBody @Valid EditarConsultaRequestDTO request) {
         return ConsultaResponseDTO.de(editarConsulta.executar(id, request.toCommand()));
     }
 
+    @Transactional
     @PatchMapping("/{id}/cancelamento")
     @PreAuthorize("hasAnyRole('MEDICO')")
     public ConsultaResponseDTO cancelar(@PathVariable Long id) {
